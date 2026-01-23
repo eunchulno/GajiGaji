@@ -1,0 +1,450 @@
+/* Base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+/* ===== DARK THEME ===== */
+body.dark {
+    background-color: #18181b;
+    color: #e4e4e7;
+}
+
+/* Toolbar - Dark */
+body.dark #toolbar {
+    background-color: #27272a;
+    border-bottom: 1px solid #3f3f46;
+    padding: 8px;
+}
+
+body.dark #toolbar .ql-formats {
+    margin-right: 12px;
+}
+
+/* Toolbar buttons - Dark */
+body.dark .ql-toolbar button,
+body.dark .ql-toolbar .ql-picker-label {
+    color: #a1a1aa;
+}
+
+body.dark .ql-toolbar button:hover,
+body.dark .ql-toolbar .ql-picker-label:hover,
+body.dark .ql-toolbar button.ql-active,
+body.dark .ql-toolbar .ql-picker-label.ql-active {
+    color: #8b5cf6;
+}
+
+body.dark .ql-toolbar button:hover .ql-stroke,
+body.dark .ql-toolbar button.ql-active .ql-stroke,
+body.dark .ql-toolbar .ql-picker-label:hover .ql-stroke {
+    stroke: #8b5cf6;
+}
+
+body.dark .ql-toolbar button:hover .ql-fill,
+body.dark .ql-toolbar button.ql-active .ql-fill,
+body.dark .ql-toolbar .ql-picker-label:hover .ql-fill {
+    fill: #8b5cf6;
+}
+
+body.dark .ql-toolbar .ql-stroke {
+    stroke: #a1a1aa;
+}
+
+body.dark .ql-toolbar .ql-fill {
+    fill: #a1a1aa;
+}
+
+body.dark .ql-toolbar .ql-picker {
+    color: #a1a1aa;
+}
+
+body.dark .ql-toolbar .ql-picker-options {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+body.dark .ql-toolbar .ql-picker-item:hover {
+    color: #8b5cf6;
+}
+
+body.dark .ql-toolbar .ql-picker-item.ql-selected {
+    color: #8b5cf6;
+}
+
+/* Editor container - Dark */
+body.dark .ql-container {
+    border: none;
+    font-size: 14px;
+}
+
+body.dark .ql-editor {
+    background-color: #18181b;
+    color: #e4e4e7;
+    padding: 16px;
+    min-height: 100%;
+}
+
+body.dark .ql-editor.ql-blank::before {
+    color: #52525b;
+    font-style: normal;
+}
+
+/* Headings - Dark */
+body.dark .ql-editor h1 {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #fafafa;
+    margin-bottom: 0.5em;
+}
+
+body.dark .ql-editor h2 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #fafafa;
+    margin-bottom: 0.5em;
+}
+
+body.dark .ql-editor h3 {
+    font-size: 1.25em;
+    font-weight: 600;
+    color: #fafafa;
+    margin-bottom: 0.5em;
+}
+
+/* Paragraphs */
+body.dark .ql-editor p {
+    margin-bottom: 0.5em;
+}
+
+/* Links - Dark */
+body.dark .ql-editor a {
+    color: #8b5cf6;
+    text-decoration: none;
+}
+
+body.dark .ql-editor a:hover {
+    text-decoration: underline;
+}
+
+/* Code - Dark */
+body.dark .ql-editor code {
+    background-color: #27272a;
+    color: #f472b6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+}
+
+/* Code block - Dark */
+body.dark .ql-editor pre {
+    background-color: #27272a;
+    color: #e4e4e7;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+    overflow-x: auto;
+}
+
+body.dark .ql-editor pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* Blockquote - Dark */
+body.dark .ql-editor blockquote {
+    border-left: 4px solid #8b5cf6;
+    padding-left: 16px;
+    margin: 0.5em 0;
+    color: #a1a1aa;
+}
+
+/* Lists - Dark */
+body.dark .ql-editor ul,
+body.dark .ql-editor ol {
+    padding-left: 1.5em;
+}
+
+body.dark .ql-editor li {
+    margin: 4px 0;
+}
+
+/* Checkbox list - Dark */
+body.dark .ql-editor ul[data-checked="true"] > li::before,
+body.dark .ql-editor ul[data-checked="false"] > li::before {
+    color: #8b5cf6;
+}
+
+/* Images */
+body.dark .ql-editor img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+/* Horizontal rule */
+body.dark .ql-editor hr {
+    border: none;
+    border-top: 1px solid #3f3f46;
+    margin: 16px 0;
+}
+
+/* Selection - Dark */
+body.dark .ql-editor ::selection {
+    background-color: rgba(139, 92, 246, 0.3);
+}
+
+/* Tooltip - Dark */
+body.dark .ql-tooltip {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    color: #e4e4e7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.dark .ql-tooltip input[type="text"] {
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    color: #e4e4e7;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+body.dark .ql-tooltip a.ql-action,
+body.dark .ql-tooltip a.ql-remove {
+    color: #8b5cf6;
+}
+
+/* Color picker - Dark */
+body.dark .ql-color-picker .ql-picker-options,
+body.dark .ql-background .ql-picker-options {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+}
+
+/* Scrollbar - Dark */
+body.dark .ql-editor::-webkit-scrollbar {
+    width: 8px;
+}
+
+body.dark .ql-editor::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body.dark .ql-editor::-webkit-scrollbar-thumb {
+    background-color: #3f3f46;
+    border-radius: 4px;
+}
+
+body.dark .ql-editor::-webkit-scrollbar-thumb:hover {
+    background-color: #52525b;
+}
+
+/* ===== LIGHT THEME ===== */
+body.light {
+    background-color: #fafafa;
+    color: #18181b;
+}
+
+/* Toolbar - Light */
+body.light #toolbar {
+    background-color: #f4f4f5;
+    border-bottom: 1px solid #e4e4e7;
+    padding: 8px;
+}
+
+body.light #toolbar .ql-formats {
+    margin-right: 12px;
+}
+
+/* Toolbar buttons - Light */
+body.light .ql-toolbar button,
+body.light .ql-toolbar .ql-picker-label {
+    color: #52525b;
+}
+
+body.light .ql-toolbar button:hover,
+body.light .ql-toolbar .ql-picker-label:hover,
+body.light .ql-toolbar button.ql-active,
+body.light .ql-toolbar .ql-picker-label.ql-active {
+    color: #7c3aed;
+}
+
+body.light .ql-toolbar button:hover .ql-stroke,
+body.light .ql-toolbar button.ql-active .ql-stroke,
+body.light .ql-toolbar .ql-picker-label:hover .ql-stroke {
+    stroke: #7c3aed;
+}
+
+body.light .ql-toolbar button:hover .ql-fill,
+body.light .ql-toolbar button.ql-active .ql-fill,
+body.light .ql-toolbar .ql-picker-label:hover .ql-fill {
+    fill: #7c3aed;
+}
+
+body.light .ql-toolbar .ql-stroke {
+    stroke: #52525b;
+}
+
+body.light .ql-toolbar .ql-fill {
+    fill: #52525b;
+}
+
+body.light .ql-toolbar .ql-picker {
+    color: #52525b;
+}
+
+body.light .ql-toolbar .ql-picker-options {
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light .ql-toolbar .ql-picker-item:hover {
+    color: #7c3aed;
+}
+
+body.light .ql-toolbar .ql-picker-item.ql-selected {
+    color: #7c3aed;
+}
+
+/* Editor container - Light */
+body.light .ql-container {
+    border: none;
+    font-size: 14px;
+}
+
+body.light .ql-editor {
+    background-color: #fafafa;
+    color: #18181b;
+    padding: 16px;
+    min-height: 100%;
+}
+
+body.light .ql-editor.ql-blank::before {
+    color: #a1a1aa;
+    font-style: normal;
+}
+
+/* Headings - Light */
+body.light .ql-editor h1,
+body.light .ql-editor h2,
+body.light .ql-editor h3 {
+    color: #18181b;
+}
+
+/* Links - Light */
+body.light .ql-editor a {
+    color: #7c3aed;
+}
+
+/* Code - Light */
+body.light .ql-editor code {
+    background-color: #f4f4f5;
+    color: #db2777;
+}
+
+/* Code block - Light */
+body.light .ql-editor pre {
+    background-color: #f4f4f5;
+    color: #18181b;
+}
+
+/* Blockquote - Light */
+body.light .ql-editor blockquote {
+    border-left: 4px solid #7c3aed;
+    color: #52525b;
+}
+
+/* Horizontal rule - Light */
+body.light .ql-editor hr {
+    border-color: #e4e4e7;
+}
+
+/* Selection - Light */
+body.light .ql-editor ::selection {
+    background-color: rgba(124, 58, 237, 0.2);
+}
+
+/* Tooltip - Light */
+body.light .ql-tooltip {
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 6px;
+    color: #18181b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light .ql-tooltip input[type="text"] {
+    background-color: #fafafa;
+    border: 1px solid #e4e4e7;
+    color: #18181b;
+}
+
+body.light .ql-tooltip a.ql-action,
+body.light .ql-tooltip a.ql-remove {
+    color: #7c3aed;
+}
+
+/* Scrollbar - Light */
+body.light .ql-editor::-webkit-scrollbar-thumb {
+    background-color: #d4d4d8;
+}
+
+body.light .ql-editor::-webkit-scrollbar-thumb:hover {
+    background-color: #a1a1aa;
+}
+
+/* ===== GLOBAL OVERRIDES ===== */
+
+/* Remove Quill default border */
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow {
+    border: none !important;
+}
+
+/* Editor full height */
+#editor {
+    height: 100%;
+}
+
+.ql-container {
+    height: 100%;
+}
+
+.ql-editor {
+    overflow-y: auto;
+}
+
+/* Smooth transitions */
+.ql-toolbar button,
+.ql-toolbar .ql-picker-label {
+    transition: color 0.15s ease;
+}
+
+.ql-toolbar button .ql-stroke,
+.ql-toolbar button .ql-fill {
+    transition: stroke 0.15s ease, fill 0.15s ease;
+}
+
+/* Focus outline */
+.ql-editor:focus {
+    outline: none;
+}

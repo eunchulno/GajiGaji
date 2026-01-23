@@ -523,10 +523,42 @@
 
                         <!-- SubTasks Section -->
                         <StackPanel Margin="28,4,0,0"
-                                    Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}">
-                            <!-- SubTask List -->
-                            <ItemsControl ItemsSource="{Binding SubTasks}">
-                                <ItemsControl.ItemTemplate>
+                                    Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}"
+                                    PreviewMouseLeftButtonDown="SubTaskSection_PreviewMouseLeftButtonDown">
+                            <!-- SubTask List with Drag and Drop -->
+                            <ListBox x:Name="SubTaskListBox"
+                                     ItemsSource="{Binding SubTasks}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Padding="0"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     HorizontalContentAlignment="Stretch"
+                                     AllowDrop="True"
+                                     PreviewMouseLeftButtonDown="SubTaskListBox_PreviewMouseLeftButtonDown"
+                                     PreviewMouseMove="SubTaskListBox_PreviewMouseMove"
+                                     Drop="SubTaskListBox_Drop"
+                                     DragOver="SubTaskListBox_DragOver">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="0"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <Grid Margin="0,2">
                                             <Grid.ColumnDefinitions>
@@ -535,7 +567,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
 
-                                            <!-- SubTask Checkbox (Todoist Style) -->
+                                            <!-- SubTask Checkbox (Todoist Style) - 해시태그 색상 적용 -->
                                             <Button Grid.Column="0"
                                                     Command="{Binding ToggleCompleteCommand}"
                                                     VerticalAlignment="Center"
@@ -548,28 +580,47 @@
                                                         <Grid Width="16" Height="16">
                                                             <Ellipse x:Name="circle"
                                                                      Width="16" Height="16"
-                                                                     Stroke="{DynamicResource TextLightBrush}"
                                                                      StrokeThickness="1.5"
-                                                                     Fill="Transparent"/>
+                                                                     Fill="Transparent">
+                                                                <Ellipse.Style>
+                                                                    <Style TargetType="Ellipse">
+                                                                        <Setter Property="Stroke" Value="{DynamicResource TextLightBrush}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding ParentHasHashTags}" Value="True">
+                                                                                <Setter Property="Stroke" Value="{Binding ParentFirstHashTagColor, Converter={StaticResource StringToColorBrush}}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Ellipse.Style>
+                                                            </Ellipse>
                                                             <Path x:Name="checkmark"
                                                                   Data="M 4,8 L 6.5,10.5 L 12,5"
-                                                                  Stroke="{DynamicResource AccentBrush}"
                                                                   StrokeThickness="1.5"
                                                                   StrokeStartLineCap="Round"
                                                                   StrokeEndLineCap="Round"
                                                                   StrokeLineJoin="Round"
-                                                                  Visibility="Collapsed"/>
+                                                                  Visibility="Collapsed">
+                                                                <Path.Style>
+                                                                    <Style TargetType="Path">
+                                                                        <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding ParentHasHashTags}" Value="True">
+                                                                                <Setter Property="Stroke" Value="{Binding ParentFirstHashTagColor, Converter={StaticResource StringToColorBrush}}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Path.Style>
+                                                            </Path>
                                                         </Grid>
                                                         <ControlTemplate.Triggers>
-                                                            <!-- 완료 상태 - 진한 테두리 + 연한 배경 -->
+                                                            <!-- 완료 상태 - 연한 배경 + 체크마크 표시 -->
                                                             <DataTrigger Binding="{Binding IsCompleted}" Value="True">
                                                                 <Setter TargetName="circle" Property="Fill" Value="{DynamicResource CompletedFillBrush}"/>
-                                                                <Setter TargetName="circle" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                                                                 <Setter TargetName="checkmark" Property="Visibility" Value="Visible"/>
                                                             </DataTrigger>
-                                                            <!-- 호버 시 AccentColor로 테두리 강조 -->
+                                                            <!-- 호버 시 테두리 굵기 강조 -->
                                                             <Trigger Property="IsMouseOver" Value="True">
-                                                                <Setter TargetName="circle" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                                                                <Setter TargetName="circle" Property="StrokeThickness" Value="2"/>
                                                             </Trigger>
                                                         </ControlTemplate.Triggers>
                                                     </ControlTemplate>
@@ -642,8 +693,8 @@
                                             </Button>
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
 
                             <!-- Add SubTask Input -->
                             <Grid Margin="0,4,0,0"
@@ -874,6 +925,11 @@
                                TextWrapping="Wrap"
                                Margin="0,0,0,12"/>
                     <TextBlock Text="• M 키를 눌러 할일에 메모를 추가하세요"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextLightBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"/>
+                    <TextBlock Text="• Esc 키로 메모 패널이나 검색창을 닫을 수 있어요"
                                FontSize="12"
                                Foreground="{DynamicResource TextLightBrush}"
                                TextWrapping="Wrap"/>

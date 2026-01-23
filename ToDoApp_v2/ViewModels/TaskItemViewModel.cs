@@ -635,6 +635,32 @@ public class TaskItemViewModel : ViewModelBase
         _taskService.UpdateTask(_task);
         OnPropertyChanged(nameof(SubTaskProgress));
     }
+
+    public void MoveSubTask(int oldIndex, int newIndex)
+    {
+        if (oldIndex < 0 || oldIndex >= SubTasks.Count ||
+            newIndex < 0 || newIndex >= SubTasks.Count ||
+            oldIndex == newIndex)
+            return;
+
+        // Move in ObservableCollection
+        SubTasks.Move(oldIndex, newIndex);
+
+        // Update Order values in model
+        for (int i = 0; i < SubTasks.Count; i++)
+        {
+            SubTasks[i].SubTask.Order = i;
+        }
+
+        // Reorder model list to match
+        _task.SubTasks.Clear();
+        foreach (var subTaskVm in SubTasks)
+        {
+            _task.SubTasks.Add(subTaskVm.SubTask);
+        }
+
+        _taskService.UpdateTask(_task);
+    }
 }
 
 public class SubTaskViewModel : ViewModelBase
@@ -657,6 +683,9 @@ public class SubTaskViewModel : ViewModelBase
     }
 
     public SubTask SubTask => _subTask;
+
+    public string ParentFirstHashTagColor => _parent.FirstHashTagColor;
+    public bool ParentHasHashTags => _parent.HasHashTags;
 
     public string Title
     {

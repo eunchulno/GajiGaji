@@ -743,24 +743,17 @@ public class MainViewModel : ViewModelBase, IDisposable
     {
         if (SelectedTask == task && IsNotePanelVisible)
         {
-            // Same task and panel is visible - close panel and collapse subtasks
+            // Same task and panel is visible - close panel only
             IsNotePanelVisible = false;
-            if (task.HasSubTasks && task.IsExpanded)
-            {
-                task.ToggleExpandCommand.Execute(null);
-            }
         }
         else
         {
-            // Different task or panel was closed - open panel and expand subtasks
+            // Different task or panel was closed - open panel only
             _selectedTask = task;
             OnPropertyChanged(nameof(SelectedTask));
             IsNotePanelVisible = true;
-            if (task.HasSubTasks && !task.IsExpanded)
-            {
-                task.ToggleExpandCommand.Execute(null);
-            }
         }
+        // 서브태스크 확장/축소는 확장 버튼(▶/▼)으로만 동작
     }
 
     // HashTag Autocomplete Methods

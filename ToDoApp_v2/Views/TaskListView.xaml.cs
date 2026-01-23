@@ -238,17 +238,38 @@ public partial class TaskListView : UserControl
         if (IsInteractiveElement(originalSource))
             return;
 
-        // Handle task click - toggle note panel and subtasks
+        // Skip if clicking in SubTask area (SubTaskViewModel context)
+        if (IsInSubTaskArea(originalSource))
+            return;
+
+        // Handle task click - toggle note panel only (not subtask expansion)
         var listBoxItem = FindAncestor<ListBoxItem>((DependencyObject)e.OriginalSource);
         if (listBoxItem != null)
         {
             var clickedTask = listBoxItem.DataContext as TaskItemViewModel;
             if (clickedTask != null && DataContext is MainViewModel vm)
             {
-                // Call ToggleNotePanel for both new and same task clicks
                 vm.ToggleNotePanel(clickedTask);
             }
         }
+    }
+
+    private static bool IsInSubTaskArea(DependencyObject? element)
+    {
+        while (element != null)
+        {
+            // Check if we're in a SubTask ListBox or if DataContext is SubTaskViewModel
+            if (element is FrameworkElement fe)
+            {
+                if (fe.DataContext is SubTaskViewModel)
+                    return true;
+                // Check if it's the SubTask ListBox by name
+                if (fe is System.Windows.Controls.ListBox lb && lb.Name == "SubTaskListBox")
+                    return true;
+            }
+            element = VisualTreeHelper.GetParent(element);
+        }
+        return false;
     }
 
     private static bool IsInteractiveElement(DependencyObject? element)
@@ -263,7 +284,8 @@ public partial class TaskListView : UserControl
                 element is System.Windows.Controls.Primitives.CalendarItem ||
                 element is System.Windows.Controls.Primitives.CalendarButton ||
                 element is System.Windows.Controls.Primitives.CalendarDayButton ||
-                element is System.Windows.Controls.DatePicker)
+                element is System.Windows.Controls.DatePicker ||
+                element is System.Windows.Controls.TextBox)
             {
                 return true;
             }
@@ -377,4 +399,103 @@ public partial class TaskListView : UserControl
             task.FinishEditDueDate();
         }
     }
+
+    #region SubTask Drag and Drop
+
+    private System.Windows.Point _subTaskDragStartPoint;
+
+    private void SubTaskSection_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        // 하위 할일 섹션 클릭은 여기서 처리하지 않음
+        // TaskList_PreviewMouseLeftButtonDown에서 SubTask 영역 감지하여 상위 동작 방지
+    }
+
+    private void SubTaskListBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _subTaskDragStartPoint = e.GetPosition(null);
+    }
+
+    private void SubTaskListBox_PreviewMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) return;
+
+        var currentPosition = e.GetPosition(null);
+        var diff = _subTaskDragStartPoint - currentPosition;
+
+        if (Math.Abs(diff.X) < SystemParameters.MinimumHorizontalDragDistance &&
+            Math.Abs(diff.Y) < SystemParameters.MinimumVerticalDragDistance)
+            return;
+
+        // TextBox에서 드래그 시작하면 무시
+        if (e.OriginalSource is System.Windows.Controls.TextBox)
+            return;
+
+        var listBox = sender as System.Windows.Controls.ListBox;
+        if (listBox == null) return;
+
+        var listBoxItem = FindAncestor<ListBoxItem>((DependencyObject)e.OriginalSource);
+        if (listBoxItem == null) return;
+
+        var subTask = listBoxItem.DataContext as SubTaskViewModel;
+        if (subTask == null) return;
+
+        var data = new System.Windows.DataObject("SubTaskItem", subTask);
+        System.Windows.DragDrop.DoDragDrop(listBoxItem, data, System.Windows.DragDropEffects.Move);
+    }
+
+    private void SubTaskListBox_DragOver(object sender, System.Windows.DragEventArgs e)
+    {
+        if (!e.Data.GetDataPresent("SubTaskItem"))
+        {
+            e.Effects = System.Windows.DragDropEffects.None;
+            e.Handled = true;
+            return;
+        }
+
+        e.Effects = System.Windows.DragDropEffects.Move;
+        e.Handled = true;
+    }
+
+    private void SubTaskListBox_Drop(object sender, System.Windows.DragEventArgs e)
+    {
+        if (!e.Data.GetDataPresent("SubTaskItem")) return;
+
+        var droppedSubTask = e.Data.GetData("SubTaskItem") as SubTaskViewModel;
+        if (droppedSubTask == null) return;
+
+        var listBox = sender as System.Windows.Controls.ListBox;
+        if (listBox == null) return;
+
+        // 부모 TaskItemViewModel 찾기
+        var stackPanel = FindAncestor<StackPanel>(listBox);
+        var parentTask = stackPanel?.DataContext as TaskItemViewModel;
+
+        if (parentTask == null) return;
+
+        // 드롭 위치 찾기
+        var targetElement = e.OriginalSource as DependencyObject;
+        var targetItem = FindAncestor<ListBoxItem>(targetElement);
+
+        int oldIndex = parentTask.SubTasks.IndexOf(droppedSubTask);
+        int newIndex;
+
+        if (targetItem != null)
+        {
+            var targetSubTask = targetItem.DataContext as SubTaskViewModel;
+            newIndex = targetSubTask != null ? parentTask.SubTasks.IndexOf(targetSubTask) : parentTask.SubTasks.Count - 1;
+        }
+        else
+        {
+            newIndex = parentTask.SubTasks.Count - 1;
+        }
+
+        if (oldIndex >= 0 && newIndex >= 0)
+        {
+            parentTask.MoveSubTask(oldIndex, newIndex);
+        }
+
+        e.Handled = true;
+    }
+
+    #endregion
 }

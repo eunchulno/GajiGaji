@@ -253,9 +253,10 @@
                     </Button.Style>
                     <StackPanel Orientation="Horizontal">
                         <Grid Width="20" Height="20" Margin="0,0,10,0" VerticalAlignment="Center">
-                            <Border CornerRadius="4" Background="#8B5CF6" Width="18" Height="18">
+                            <Border CornerRadius="4" Width="18" Height="18">
                                 <Border.Style>
                                     <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{DynamicResource TextLightBrush}"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsTodaySelected}" Value="True">
                                                 <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
@@ -330,7 +331,7 @@
                                 </Path.Style>
                             </Path>
                         </Grid>
-                        <TextBlock Text="다가오는 일정" VerticalAlignment="Center">
+                        <TextBlock Text="주간달력" VerticalAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Style.Triggers>
@@ -379,7 +380,7 @@
                                   Stretch="Uniform">
                                 <Path.Style>
                                     <Style TargetType="Path">
-                                        <Setter Property="Stroke" Value="#8B5CF6"/>
+                                        <Setter Property="Stroke" Value="{DynamicResource TextLightBrush}"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsUpcomingSelected}" Value="True">
                                                 <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>

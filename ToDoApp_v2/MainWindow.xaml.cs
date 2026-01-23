@@ -282,6 +282,38 @@ public partial class MainWindow : Window
                 _weekViewModel.SyncShowCompleted(vm.ShowCompleted);
             }
         }
+
+        // 메모 패널 열기/닫기 시 Column Width 조절
+        if (e.PropertyName == nameof(MainViewModel.IsNotePanelVisible))
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                UpdateNotePanelColumnWidth(vm.IsNotePanelVisible);
+            }
+        }
+    }
+
+    private double _lastNotePanelWidth = 350;
+
+    private void UpdateNotePanelColumnWidth(bool isVisible)
+    {
+        if (isVisible)
+        {
+            NotePanelColumn.Width = new GridLength(_lastNotePanelWidth);
+            NotePanelColumn.MinWidth = 250;
+            NotePanelColumn.MaxWidth = 600;
+        }
+        else
+        {
+            // 현재 너비 저장
+            if (NotePanelColumn.ActualWidth > 0)
+            {
+                _lastNotePanelWidth = NotePanelColumn.ActualWidth;
+            }
+            NotePanelColumn.MinWidth = 0;
+            NotePanelColumn.MaxWidth = double.PositiveInfinity;
+            NotePanelColumn.Width = new GridLength(0);
+        }
     }
 
     private void UpdateTrayTooltip(MainViewModel vm)
@@ -316,9 +348,36 @@ public partial class MainWindow : Window
             }
         }
 
-        // Ctrl shortcuts
+        // Ctrl shortcuts (에디터 포커스 시 에디터 단축키 우선)
         if (Keyboard.Modifiers == ModifierKeys.Control)
         {
+            // 에디터 포커스 시 에디터 단축키 우선 (Ctrl+B/I/U/Z/Y 등)
+            if (IsNoteEditorFocused())
+            {
+                // 네비게이션 단축키(Ctrl+1~4)와 검색(Ctrl+F)만 앱에서 처리
+                switch (e.Key)
+                {
+                    case Key.D1:
+                        vm.NavigateCommand.Execute("Inbox");
+                        e.Handled = true;
+                        return;
+                    case Key.D2:
+                        vm.NavigateCommand.Execute("Today");
+                        e.Handled = true;
+                        return;
+                    case Key.D3:
+                        vm.NavigateCommand.Execute("Week");
+                        e.Handled = true;
+                        return;
+                    case Key.D4:
+                        vm.NavigateCommand.Execute("Upcoming");
+                        e.Handled = true;
+                        return;
+                }
+                // 나머지 Ctrl 단축키는 에디터에 전달
+                return;
+            }
+
             switch (e.Key)
             {
                 case Key.D1:
@@ -350,12 +409,8 @@ public partial class MainWindow : Window
                     e.Handled = true;
                     return;
                 case Key.Z:
-                    // Don't intercept Ctrl+Z when note editor (Quill) is focused
-                    if (!IsNoteEditorFocused())
-                    {
-                        vm.PerformUndo();
-                        e.Handled = true;
-                    }
+                    vm.PerformUndo();
+                    e.Handled = true;
                     return;
             }
         }

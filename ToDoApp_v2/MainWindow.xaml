@@ -400,11 +400,11 @@
                     </StackPanel>
 
                     <!-- Content Area -->
-                    <Grid Grid.Row="1">
+                    <Grid Grid.Row="1" x:Name="ContentGrid">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" MinWidth="300"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition x:Name="SplitterColumn" Width="Auto"/>
+                            <ColumnDefinition x:Name="NotePanelColumn" Width="0"/>
                         </Grid.ColumnDefinitions>
 
                         <!-- Task List (non-Week views) -->
@@ -436,21 +436,27 @@
                             </views:WeekView.Style>
                         </views:WeekView>
 
-                        <!-- GridSplitter -->
+                        <!-- GridSplitter (넓은 클릭 영역) -->
                         <GridSplitter Grid.Column="1"
-                                      Width="1"
-                                      Background="{DynamicResource BorderBrush}"
+                                      Width="8"
+                                      Background="Transparent"
                                       HorizontalAlignment="Center"
                                       VerticalAlignment="Stretch"
-                                      Visibility="{Binding IsNotePanelVisible, Converter={StaticResource BoolToVisibility}}"/>
+                                      Cursor="SizeWE"
+                                      Visibility="{Binding IsNotePanelVisible, Converter={StaticResource BoolToVisibility}}">
+                            <GridSplitter.Template>
+                                <ControlTemplate TargetType="GridSplitter">
+                                    <Grid Background="Transparent">
+                                        <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" HorizontalAlignment="Center"/>
+                                    </Grid>
+                                </ControlTemplate>
+                            </GridSplitter.Template>
+                        </GridSplitter>
 
                         <!-- Note Editor Panel -->
                         <Border Grid.Column="2"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="1,0,0,0"
-                                Width="350"
-                                MinWidth="250"
-                                MaxWidth="600"
                                 Visibility="{Binding IsNotePanelVisible, Converter={StaticResource BoolToVisibility}}">
                             <views:NoteEditorView x:Name="NoteEditor"/>
                         </Border>
@@ -607,8 +613,12 @@
                                 <TextBlock Text="완료 항목 보기/숨기기" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
                             </Grid>
                             <Grid Margin="0,0,0,4">
+                                <TextBlock Text="M" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
+                                <TextBlock Text="메모 패널 열기/닫기" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
                                 <TextBlock Text="Esc" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
-                                <TextBlock Text="검색/모달 닫기" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                                <TextBlock Text="검색/메모 패널/모달 닫기" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
                             </Grid>
 
                             <Separator Margin="0,12,0,12" Background="{DynamicResource BorderBrush}"/>
@@ -638,6 +648,35 @@
                             <Grid Margin="0,0,0,4">
                                 <TextBlock Text="Delete" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
                                 <TextBlock Text="선택한 할일 삭제" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <Separator Margin="0,12,0,12" Background="{DynamicResource BorderBrush}"/>
+
+                            <!-- Note Editor -->
+                            <TextBlock Text="메모 편집 (에디터 포커스 시)"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       Margin="0,0,0,8"/>
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="Ctrl + B" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
+                                <TextBlock Text="굵게" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="Ctrl + I" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
+                                <TextBlock Text="기울임" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="Ctrl + U" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
+                                <TextBlock Text="밑줄" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="Ctrl + Z / Y" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
+                                <TextBlock Text="실행 취소 / 다시 실행" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock Text="Ctrl + V" FontSize="12" Foreground="{DynamicResource TextLightBrush}"/>
+                                <TextBlock Text="붙여넣기 (이미지 지원)" FontSize="12" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Right"/>
                             </Grid>
 
                             <Separator Margin="0,12,0,12" Background="{DynamicResource BorderBrush}"/>
